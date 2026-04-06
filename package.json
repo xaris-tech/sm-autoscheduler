@@ -1,0 +1,20 @@
+{
+  "name": "production-crew-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated crew scheduling system for production teams",
+  "scripts": {
+    "dev:web": "npm run dev --workspace=web",
+    "dev:api": "npm run dev --workspace=api",
+    "db:migrate": "supabase db push",
+    "db:reset": "supabase db reset",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "workspaces": [
+    "web",
+    "api"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

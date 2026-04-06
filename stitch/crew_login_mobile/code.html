@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mission Control - Crew Access</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#ffd8e8",
+                      "secondary": "#a8c8ff",
+                      "on-tertiary": "#521e3a",
+                      "on-surface": "#e5e2e1",
+                      "surface-tint": "#d6baff",
+                      "inverse-surface": "#e5e2e1",
+                      "background": "#0D0D0D",
+                      "tertiary-container": "#975877",
+                      "tertiary-fixed-dim": "#fcb0d3",
+                      "secondary-container": "#004b93",
+                      "surface-container": "#1A1A1A",
+                      "surface-bright": "#3a3939",
+                      "on-primary-fixed-variant": "#54387e",
+                      "on-tertiary-container": "#ffe9f0",
+                      "on-secondary": "#003062",
+                      "surface-container-low": "#1c1b1b",
+                      "on-error": "#690005",
+                      "primary-container": "#7B5EA7",
+                      "outline-variant": "#2E2E2E",
+                      "surface-container-high": "#242424",
+                      "surface": "#0D0D0D",
+                      "on-primary-container": "#f6ebff",
+                      "surface-container-highest": "#353534",
+                      "outline": "#958e9a",
+                      "error": "#E05252",
+                      "secondary-fixed-dim": "#a8c8ff",
+                      "on-primary": "#f6ebff",
+                      "surface-dim": "#0D0D0D",
+                      "primary-fixed": "#ecdcff",
+                      "primary-fixed-dim": "#d6baff",
+                      "surface-variant": "#353534",
+                      "on-surface-variant": "#ccc4d1",
+                      "inverse-on-surface": "#313030",
+                      "error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#6c3451",
+                      "inverse-primary": "#6d5098",
+                      "surface-container-lowest": "#0D0D0D",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed": "#d6e3ff",
+                      "on-tertiary-fixed": "#380825",
+                      "on-primary-fixed": "#270550",
+                      "on-secondary-fixed": "#001b3d",
+                      "tertiary": "#fcb0d3",
+                      "primary": "#d6baff",
+                      "on-secondary-container": "#96bdff",
+                      "on-background": "#e5e2e1",
+                      "on-secondary-fixed-variant": "#00468a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Inter"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0D0D0D;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+        }
+        .tactical-input:focus {
+            outline: none;
+            border-color: #a8c8ff;
+            box-shadow: 0 0 0 1px rgba(168, 200, 255, 0.2);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen selection:bg-primary-container/30">
+<div class="flex-grow flex items-center justify-center p-6 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary-container/5 rounded-full blur-[120px]"></div>
+</div>
+<div class="w-full max-w-[420px] z-10">
+<div class="mb-12 flex flex-col items-center md:items-start text-center md:text-left">
+<div class="mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-3xl" data-icon="grid_view">grid_view</span>
+<span class="text-on-surface font-black tracking-tighter text-xl uppercase">MISSION CONTROL</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-black text-on-surface tracking-tighter uppercase leading-none">
+                    CREW ACCESS
+                </h1>
+<p class="mt-4 text-on-surface/60 text-sm font-medium tracking-wide">
+                    SECURE INTERFACE FOR PRODUCTION SCHEDULING
+                </p>
+</div>
+<div class="bg-surface-container p-8 rounded-lg shadow-2xl relative">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container rounded-l-lg"></div>
+<form class="space-y-6">
+<div>
+<label class="block text-[10px] font-bold text-on-surface/50 uppercase tracking-[0.2em] mb-2" for="email">Crew Email</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface/30 text-lg" data-icon="alternate_email">alternate_email</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/15 text-on-surface text-sm font-medium py-3 pl-10 pr-4 rounded-md tactical-input transition-all duration-150" id="email" placeholder="operator_01@mission.control" type="email"/>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<label class="block text-[10px] font-bold text-on-surface/50 uppercase tracking-[0.2em]" for="password">Password</label>
+<a class="text-[10px] font-bold text-primary-container/80 uppercase tracking-wider hover:text-primary-container transition-colors" href="#">Reset Access</a>
+</div>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface/30 text-lg" data-icon="lock">lock</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/15 text-on-surface text-sm font-medium py-3 pl-10 pr-4 rounded-md tactical-input transition-all duration-150" id="password" placeholder="••••••••••••" type="password"/>
+</div>
+</div>
+<div class="flex items-center gap-3 py-2">
+<input class="w-4 h-4 rounded-sm bg-surface-container-lowest border-outline-variant/15 text-primary-container focus:ring-primary-container/20 focus:ring-offset-0" id="remember" type="checkbox"/>
+<label class="text-xs font-medium text-on-surface/70 cursor-pointer" for="remember">Maintain active session for 12 hours</label>
+</div>
+<button class="w-full bg-primary-container hover:bg-primary-container/90 active:bg-primary-container/80 text-on-primary font-bold uppercase tracking-widest py-4 rounded-md shadow-lg shadow-primary-container/20 transition-all flex items-center justify-center gap-2 group" type="submit">
+<span class="text-sm">AUTHENTICATE</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<div class="mt-10 pt-8 border-t border-outline-variant/10 flex flex-col items-center gap-6">
+<span class="text-[10px] font-bold text-on-surface/30 uppercase tracking-[0.15em]">Terminal Quick Links</span>
+<div class="grid grid-cols-2 gap-3 w-full">
+<button class="bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/15 py-3 px-4 rounded-md flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="support_agent">support_agent</span>
+<span class="text-[10px] font-bold uppercase">Base Comms</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/15 py-3 px-4 rounded-md flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="shield">shield</span>
+<span class="text-[10px] font-bold uppercase">Security Logs</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-12 text-center">
+<p class="text-[10px] font-medium text-on-surface/20 uppercase tracking-[0.3em]">
+                    System ID: MC-PROD-2024-GAMMA
+                </p>
+</div>
+</div>
+</div>
+<div class="fixed bottom-6 left-6 flex items-center gap-4 z-20">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-high/80 backdrop-blur-md rounded-md border border-outline-variant/15">
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<span class="text-[10px] font-bold text-on-surface/60 uppercase tabular-nums">Uptime: 99.98%</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-high/80 backdrop-blur-md rounded-md border border-outline-variant/15">
+<span class="material-symbols-outlined text-xs text-on-surface/40" data-icon="public">public</span>
+<span class="text-[10px] font-bold text-on-surface/60 uppercase">Node: US-EAST-1</span>
+</div>
+</div>
+<div class="fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-container to-transparent opacity-30"></div>
+</body></html>

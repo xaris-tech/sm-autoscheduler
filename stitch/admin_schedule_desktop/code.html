@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Production Scheduler | Tactical Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#d6e3ff",
+                        "on-primary-fixed": "#270550",
+                        "surface-dim": "#131313",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#4a454f",
+                        "surface-container-highest": "#353534",
+                        "on-primary-container": "#f6ebff",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#ffe9f0",
+                        "surface-variant": "#353534",
+                        "secondary-container": "#004b93",
+                        "tertiary-container": "#975877",
+                        "secondary": "#a8c8ff",
+                        "tertiary-fixed-dim": "#fcb0d3",
+                        "primary": "#d6baff",
+                        "on-tertiary-fixed": "#380825",
+                        "inverse-surface": "#e5e2e1",
+                        "primary-fixed-dim": "#d6baff",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#ffd8e8",
+                        "on-primary-fixed-variant": "#54387e",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-container": "#96bdff",
+                        "surface-container-low": "#1c1b1b",
+                        "error-container": "#93000a",
+                        "tertiary": "#fcb0d3",
+                        "secondary-fixed-dim": "#a8c8ff",
+                        "on-surface-variant": "#ccc4d1",
+                        "primary-fixed": "#ecdcff",
+                        "outline": "#958e9a",
+                        "surface": "#131313",
+                        "surface-tint": "#d6baff",
+                        "primary-container": "#7b5ea7",
+                        "on-primary": "#3d2066",
+                        "surface-bright": "#3a3939",
+                        "on-tertiary": "#521e3a",
+                        "on-secondary": "#003062",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#6c3451",
+                        "inverse-on-surface": "#313030",
+                        "surface-container": "#201f1f",
+                        "on-secondary-fixed": "#001b3d",
+                        "on-secondary-fixed-variant": "#00468a",
+                        "background": "#0D0D0D",
+                        "inverse-primary": "#6d5098",
+                        "custom-yellow": "#D4A843"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0D0D0D; color: #e5e2e1; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .grid-header { position: sticky; top: 0; z-index: 20; }
+        .grid-sidebar { position: sticky; left: 0; z-index: 10; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="flex overflow-hidden h-screen w-full select-none">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-neutral-900 border-r border-neutral-800/50 flex flex-col z-50">
+<div class="px-6 py-8">
+<h1 class="text-lg font-black tracking-tighter text-neutral-100 uppercase mb-1">Tactical Command</h1>
+<p class="font-sans tracking-tight text-[0.75rem] font-medium antialiased text-neutral-500 uppercase">Production Control</p>
+</div>
+<nav class="flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/30 transition-colors duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-sans tracking-tight text-[0.75rem] font-medium uppercase">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-purple-400 bg-neutral-800/50 border-l-2 border-purple-500 transition-all rounded" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-sans tracking-tight text-[0.75rem] font-medium uppercase">Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/30 transition-colors duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-sans tracking-tight text-[0.75rem] font-medium uppercase">Crew Roster</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/30 transition-colors duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-sans tracking-tight text-[0.75rem] font-medium uppercase">Events</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/30 transition-colors duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="rule">rule</span>
+<span class="font-sans tracking-tight text-[0.75rem] font-medium uppercase">Rules</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/30 transition-colors duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="file_download">file_download</span>
+<span class="font-sans tracking-tight text-[0.75rem] font-medium uppercase">Export</span>
+</a>
+</nav>
+<div class="mt-auto px-6 py-6 border-t border-neutral-800/50 space-y-6">
+<div>
+<span class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest block mb-4">Roles Filter</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-primary-container/20 text-on-primary-container text-[10px] font-bold rounded flex items-center gap-1 border border-primary-container/30">
+                        Camera <span class="material-symbols-outlined text-[12px]" data-icon="close">close</span>
+</span>
+<span class="px-2 py-1 bg-secondary-container/20 text-on-secondary-container text-[10px] font-bold rounded flex items-center gap-1 border border-secondary-container/30">
+                        Audio <span class="material-symbols-outlined text-[12px]" data-icon="close">close</span>
+</span>
+<span class="px-2 py-1 bg-tertiary-container/20 text-on-tertiary-container text-[10px] font-bold rounded border border-tertiary-container/30">
+                        Lighting
+                    </span>
+<span class="px-2 py-1 bg-custom-yellow/20 text-custom-yellow text-[10px] font-bold rounded border border-custom-yellow/30">
+                        Production
+                    </span>
+</div>
+</div>
+<div>
+<span class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest block mb-3">Location Priority</span>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="w-3 h-3 rounded-sm border border-neutral-600 bg-neutral-800 group-hover:border-purple-500 flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-purple-500"></div>
+</div>
+<span class="text-[11px] text-neutral-300 font-medium uppercase">Main Stage</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="w-3 h-3 rounded-sm border border-neutral-600 bg-neutral-800 group-hover:border-purple-500"></div>
+<span class="text-[11px] text-neutral-400 font-medium uppercase">Secondary Venue</span>
+</label>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-4">
+<img class="w-8 h-8 rounded-md object-cover border border-neutral-700" data-alt="close-up portrait of a production manager in a dark studio setting with soft fill light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA90rRLHfhFt0VSTPM_tEErrHEJkxoTr2lZqkW47aBBH_uV-zsNe6WFGWnGkhu6qSJ6Q5gbIk1my0OHYTzJTz-MpM7G9oj6T8lGXG_kjgMRwx_-6gMw-B63qtm84j-GEFp8amvNEKthyR1uw8gOR9kff2VFbRkh-Mn0YE7x0swe4c9wW_1j3OUcnRkUNM6AlwBttqeVswFqgUy68mWb9AZfhttLOg4iI0VaQ2T102Z5Ii12NaugE00N7UZIYWoWUzbEehVU88FILMU"/>
+<div class="flex flex-col">
+<span class="text-[11px] font-bold text-neutral-100 leading-none">Admin User</span>
+<span class="text-[10px] text-neutral-500 leading-none mt-1 uppercase">Executive Lead</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Viewport -->
+<main class="ml-64 flex-1 flex flex-col h-screen relative bg-neutral-950">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-neutral-950/80 backdrop-blur-xl border-b border-neutral-800/15 flex justify-between items-center px-8 z-40">
+<div class="flex items-center gap-6">
+<h2 class="text-xl font-bold tracking-tight text-neutral-100">Production Scheduler</h2>
+<div class="flex items-center gap-4 bg-neutral-900 px-4 py-1.5 rounded-lg border border-neutral-800">
+<button class="material-symbols-outlined text-neutral-400 hover:text-white transition-colors" data-icon="chevron_left">chevron_left</button>
+<span class="text-sm font-semibold tabular-nums uppercase tracking-widest text-neutral-200">October 2025</span>
+<button class="material-symbols-outlined text-neutral-400 hover:text-white transition-colors" data-icon="chevron_right">chevron_right</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 p-1 rounded-lg">
+<span class="text-[10px] font-bold text-neutral-500 px-2 uppercase">AI Suggestions</span>
+<div class="w-8 h-4 bg-purple-600 rounded-full flex items-center justify-end px-0.5">
+<div class="w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<button class="px-4 py-2 text-sm font-semibold border border-neutral-700 text-neutral-300 rounded hover:bg-neutral-800 transition-colors uppercase tracking-tight">Export</button>
+<button class="px-4 py-2 text-sm font-bold bg-white text-black rounded hover:opacity-90 transition-all uppercase tracking-tight">Generate Schedule</button>
+<div class="flex items-center gap-2 ml-2">
+<button class="p-2 text-neutral-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-neutral-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Monthly Schedule Grid -->
+<div class="mt-16 flex-1 overflow-auto no-scrollbar pb-24 pr-[360px]">
+<table class="w-full border-collapse table-fixed min-w-[1200px]">
+<thead class="grid-header bg-neutral-950">
+<tr>
+<th class="grid-sidebar w-48 min-w-[192px] bg-neutral-950 border-r border-neutral-800 p-4 text-left">
+<span class="text-[10px] font-black text-neutral-600 uppercase tracking-widest">Crew Member</span>
+</th>
+<!-- Dynamic Days Header -->
+<script>
+                            // Dummy script logic represented in static HTML for 31 days
+                        </script>
+<!-- Day Columns 1-31 -->
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">01</span><br/><span class="text-[8px] text-neutral-600 uppercase">Wed</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">02</span><br/><span class="text-[8px] text-neutral-600 uppercase">Thu</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center bg-neutral-900/40"><span class="text-[10px] font-bold text-neutral-400">03</span><br/><span class="text-[8px] text-neutral-500 uppercase">Fri</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center bg-neutral-900/40"><span class="text-[10px] font-bold text-neutral-400">04</span><br/><span class="text-[8px] text-neutral-500 uppercase">Sat</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center bg-neutral-900/40"><span class="text-[10px] font-bold text-neutral-400">05</span><br/><span class="text-[8px] text-neutral-500 uppercase">Sun</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">06</span><br/><span class="text-[8px] text-neutral-600 uppercase">Mon</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center border-l border-neutral-800"><span class="text-[10px] font-bold text-neutral-500">07</span><br/><span class="text-[8px] text-neutral-600 uppercase">Tue</span></th>
+<!-- Repeat for brevity, will fill with 31 days conceptually -->
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">08</span><br/><span class="text-[8px] text-neutral-600 uppercase">Wed</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">09</span><br/><span class="text-[8px] text-neutral-600 uppercase">Thu</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">10</span><br/><span class="text-[8px] text-neutral-600 uppercase">Fri</span></th>
+<!-- Extra cols to show density -->
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">11</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">12</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">13</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">14</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">15</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">16</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">17</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">18</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">19</span></th>
+<th class="w-12 border-b border-neutral-800 py-3 text-center"><span class="text-[10px] font-bold text-neutral-500">20</span></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-neutral-900">
+<!-- CAMERA ROLE GROUP -->
+<tr class="bg-neutral-900/20">
+<td class="px-4 py-2" colspan="32">
+<span class="text-[10px] font-black text-primary uppercase tracking-[0.2em]">Group: Camera Ops</span>
+</td>
+</tr>
+<tr>
+<td class="grid-sidebar bg-neutral-950 border-r border-neutral-800 p-4">
+<div class="flex items-center gap-3">
+<img class="w-6 h-6 rounded object-cover grayscale opacity-80" data-alt="portrait of a female cinematographer with confident expression and subtle studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkUAlUL3xy7ThqPxdLwuM-eXwya3HpXq1VmmC89l7WdVz1Uy0dRL5k-mNSYPwAE0hNzq7U13TaKfortQqYj4swhXAn1lVF3GDOt5Tyryh4y1VmoXNWcKIRQj-smx1GiEY_1YY_bHojL_uwju-6Nz7WbkmHDINX13FqVAWoQtX-vYz8sSZyIyMvxY00-mPRZUP8EDH4Tu-1wBwvLNh_-9T5Bip9KxP79-A5X14xBAmvtb2-pn-yuiEpJsuPRPU7aaDiS6btQEx29JQ"/>
+<div>
+<p class="text-[11px] font-bold text-neutral-200 uppercase leading-none">Sarah Chen</p>
+<p class="text-[9px] text-neutral-500 uppercase mt-0.5">Cam 1 / Lead</p>
+</div>
+</div>
+</td>
+<td class="p-1"><div class="h-10 bg-primary-container/30 border-l-4 border-primary rounded-md flex items-center justify-center cursor-pointer hover:bg-primary-container/40"></div></td>
+<td class="p-1"><div class="h-10 bg-primary-container/30 border-l-4 border-primary rounded-md flex items-center justify-center cursor-pointer"></div></td>
+<td class="p-1"></td>
+<td class="p-1"></td>
+<td class="p-1"></td>
+<td class="p-1"><div class="h-10 bg-primary-container/30 border-l-4 border-primary rounded-md"></div></td>
+<td class="p-1 border-l border-neutral-800/30 relative">
+<div class="h-10 border-2 border-error/60 bg-error/10 rounded-md flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-[18px]" data-icon="warning">warning</span>
+</div>
+</td>
+<td class="p-1"><div class="h-10 bg-primary-container/30 border-l-4 border-primary rounded-md"></div></td>
+<td class="p-1"><div class="h-10 bg-primary-container/30 border-l-4 border-primary rounded-md"></div></td>
+<td class="p-1"><div class="h-10 bg-primary-container/30 border-l-4 border-primary rounded-md"></div></td>
+<td class="p-1" colspan="10"></td>
+</tr>
+<tr>
+<td class="grid-sidebar bg-neutral-950 border-r border-neutral-800 p-4">
+<div class="flex items-center gap-3">
+<img class="w-6 h-6 rounded object-cover grayscale opacity-80" data-alt="headshot of male lighting technician in a dark high-tech environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGvxm-2gKdB7EHViAC95Gxw9ZcJOHsGJSDOIVo_36eUYCgjjMp-UXmMLNGSO5ncT0frIt0s-G39HNr8C1D3DTv-XrXaqkTvOG9mtTc2Onez5NJlPg_xBBbWoB059nhrZzfqJCRl8jmLaQ-rKdqNuNOzC7IRNc2_nLhgk2co2E2suM2-OzdfFxzGjYq0w7sSOLelCr5yzovgRvbOIbjZqHskTOtY9hSvFkedCwKNipTHpynysJtQ93BmZr8bTWymUXi1i1IXFbtf5I"/>
+<div>
+<p class="text-[11px] font-bold text-neutral-200 uppercase leading-none">Marcus Thorne</p>
+<p class="text-[9px] text-neutral-500 uppercase mt-0.5">Steadicam</p>
+</div>
+</div>
+</td>
+<td class="p-1"></td>
+<td class="p-1"></td>
+<td class="p-1" colspan="3"><div class="h-10 bg-primary-container/20 border-l-4 border-primary/50 rounded-md opacity-60"></div></td>
+<td class="p-1"><div class="h-10 bg-primary-container/30 border-l-4 border-primary rounded-md"></div></td>
+<td class="p-1 border-l border-neutral-800/30"><div class="h-10 bg-primary-container/30 border-l-4 border-primary rounded-md"></div></td>
+<td class="p-1"><div class="h-10 bg-primary-container/30 border-l-4 border-primary rounded-md"></div></td>
+<td class="p-1"></td>
+<td class="p-1"></td>
+<td class="p-1" colspan="10"></td>
+</tr>
+<!-- AUDIO ROLE GROUP -->
+<tr class="bg-neutral-900/20">
+<td class="px-4 py-2" colspan="32">
+<span class="text-[10px] font-black text-secondary-container uppercase tracking-[0.2em]">Group: Audio Tech</span>
+</td>
+</tr>
+<tr>
+<td class="grid-sidebar bg-neutral-950 border-r border-neutral-800 p-4">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded bg-neutral-800 flex items-center justify-center text-[10px] font-bold">AL</div>
+<div>
+<p class="text-[11px] font-bold text-neutral-200 uppercase leading-none">Alex Lowe</p>
+<p class="text-[9px] text-neutral-500 uppercase mt-0.5">Mixer</p>
+</div>
+</div>
+</td>
+<td class="p-1" colspan="4"></td>
+<td class="p-1"><div class="h-10 bg-secondary-container/30 border-l-4 border-secondary rounded-md"></div></td>
+<td class="p-1"><div class="h-10 bg-secondary-container/30 border-l-4 border-secondary rounded-md"></div></td>
+<td class="p-1 border-l border-neutral-800/30"><div class="h-10 bg-secondary-container/30 border-l-4 border-secondary rounded-md"></div></td>
+<td class="p-1"><div class="h-10 bg-secondary-container/30 border-l-4 border-secondary rounded-md"></div></td>
+<td class="p-1"><div class="h-10 bg-secondary-container/30 border-l-4 border-secondary rounded-md"></div></td>
+<td class="p-1"><div class="h-10 bg-secondary-container/30 border-l-4 border-secondary rounded-md"></div></td>
+<td class="p-1" colspan="10"></td>
+</tr>
+<!-- LIGHTING ROLE GROUP -->
+<tr class="bg-neutral-900/20">
+<td class="px-4 py-2" colspan="32">
+<span class="text-[10px] font-black text-tertiary-container uppercase tracking-[0.2em]">Group: Lighting &amp; Gaffer</span>
+</td>
+</tr>
+<tr>
+<td class="grid-sidebar bg-neutral-950 border-r border-neutral-800 p-4">
+<div class="flex items-center gap-3">
+<img class="w-6 h-6 rounded object-cover grayscale opacity-80" data-alt="portrait of an expert gaffer in a production environment with cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdukQLaZVBhEbbAq-pQHxWDM-NRsqUgGnCWbozPWCFEycYyZurmWns-mB-uuUULNw_91t6o9D82-WQFeGhMS1-JlyUZv1kLvmO5S5AH1XHTGmdDytccDww4ATv7Xwk_OjJZBvJLKZUv0RBUmUZypbuqU6rnxWFHsQApddOW2zVpXfPccXtN99iPT-k7uQoCT8ecE5e1--minh-n8kAP7UVaH2tLAowpnIcQ884mkBTxCQJDTuJrMt63Nlqz9Y0hBIy3L-A4L3FzHc"/>
+<div>
+<p class="text-[11px] font-bold text-neutral-200 uppercase leading-none">Jameson Vane</p>
+<p class="text-[9px] text-neutral-500 uppercase mt-0.5">Gaffer</p>
+</div>
+</div>
+</td>
+<td class="p-1"><div class="h-10 bg-tertiary-container/30 border-l-4 border-tertiary rounded-md"></div></td>
+<td class="p-1"><div class="h-10 bg-tertiary-container/30 border-l-4 border-tertiary rounded-md"></div></td>
+<td class="p-1"><div class="h-10 bg-tertiary-container/30 border-l-4 border-tertiary rounded-md"></div></td>
+<td class="p-1"></td>
+<td class="p-1"></td>
+<td class="p-1"></td>
+<td class="p-1 border-l border-neutral-800/30"></td>
+<td class="p-1"><div class="h-10 bg-tertiary-container/30 border-l-4 border-tertiary rounded-md"></div></td>
+<td class="p-1"><div class="h-10 bg-tertiary-container/30 border-l-4 border-tertiary rounded-md"></div></td>
+<td class="p-1"><div class="h-10 bg-tertiary-container/30 border-l-4 border-tertiary rounded-md"></div></td>
+<td class="p-1" colspan="10"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Conflict HUD (Footer Ticker) -->
+<div class="fixed bottom-0 left-64 right-[360px] h-10 bg-surface-container-highest/90 backdrop-blur-xl border-t-2 border-error flex items-center px-4 z-40">
+<span class="material-symbols-outlined text-error text-[16px] mr-2" data-icon="error">error</span>
+<span class="text-[10px] font-black text-error uppercase tracking-widest mr-4">CRITICAL CONFLICTS:</span>
+<div class="flex-1 overflow-hidden">
+<p class="text-[10px] font-medium text-on-surface whitespace-nowrap">
+                    Conflict: Sarah Chen double-booked on Day 07 (Main Stage / Secondary Venue) • 
+                    Conflict: Marcus Thorne missing mandatory 8hr rest period on Day 12 •
+                    Understaffed: Audio Tech Group requires 2 more specialists for Summer Series Finale
+                </p>
+</div>
+</div>
+</main>
+<!-- Event Detail Drawer (Right) -->
+<aside class="w-[360px] h-screen fixed right-0 top-0 bg-neutral-900 border-l border-neutral-800/50 flex flex-col z-50">
+<div class="p-6 overflow-y-auto no-scrollbar">
+<div class="flex justify-between items-start mb-8">
+<div>
+<span class="px-2 py-0.5 bg-error/20 text-error text-[9px] font-black rounded uppercase tracking-widest border border-error/30 mb-2 inline-block">Major Event</span>
+<h3 class="text-xl font-black text-neutral-100 leading-tight uppercase">Summer Series<br/>Finale 2024</h3>
+</div>
+<button class="material-symbols-outlined text-neutral-500 hover:text-white" data-icon="close">close</button>
+</div>
+<div class="space-y-6">
+<div class="flex items-center gap-4 text-neutral-400">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_today">calendar_today</span>
+<div>
+<p class="text-[11px] font-bold uppercase text-neutral-200">October 15, 2025</p>
+<p class="text-[10px] uppercase">08:00 AM - 11:30 PM (15.5h)</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-neutral-400">
+<span class="material-symbols-outlined text-[20px]" data-icon="location_on">location_on</span>
+<div>
+<p class="text-[11px] font-bold uppercase text-neutral-200">Main Stage - Grand Arena</p>
+<p class="text-[10px] uppercase">Primary Broadcast Hub</p>
+</div>
+</div>
+<div class="pt-6 border-t border-neutral-800">
+<p class="text-[10px] font-black text-neutral-500 uppercase tracking-widest mb-4">Required Roles</p>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2 bg-neutral-800 rounded border border-neutral-700/50">
+<p class="text-[9px] font-bold text-neutral-400 uppercase mb-1">Camera</p>
+<div class="flex justify-between items-center">
+<span class="text-lg font-black text-primary">08</span>
+<span class="text-[9px] text-neutral-600">/ 08 FULL</span>
+</div>
+</div>
+<div class="p-2 bg-neutral-800 rounded border border-neutral-700/50">
+<p class="text-[9px] font-bold text-neutral-400 uppercase mb-1">Audio</p>
+<div class="flex justify-between items-center">
+<span class="text-lg font-black text-secondary">03</span>
+<span class="text-[9px] text-neutral-600">/ 05 NEED 2</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-6">
+<p class="text-[10px] font-black text-neutral-500 uppercase tracking-widest mb-4">Assigned Crew (14)</p>
+<div class="space-y-3">
+<div class="flex justify-between items-center bg-neutral-800/30 p-2 rounded hover:bg-neutral-800/50 transition-colors cursor-pointer border border-transparent hover:border-neutral-700">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded object-cover" data-alt="headshot of Sarah Chen, cinematography expert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS-yW5-CqC70ouu9upXbW54nambM34G7qsbjQgywPU52_SOkG8UpflGE3-EB-NQNFfwHaJrCNeOa-nBvlyybSHPAaGyHy5UJGX6iokjIib8DL5naPkiYamhoksI_rW1K8aUDUtZKwmBp0oPEtUXGkdckEgRDJ0s72dcOUq6npi9cp0jssVK5dURdiFOc7LhdbAs9RjEnnT4yXx61ADn1atSoDezydLl-RCvoX6CeePZA_6iZjO_BD3uZw9m1mbDPbsdM8tYKh1Df0"/>
+<div>
+<p class="text-[11px] font-bold text-neutral-200 uppercase">Sarah Chen</p>
+<p class="text-[9px] text-primary uppercase">Lead Camera</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-neutral-600" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<div class="flex justify-between items-center bg-neutral-800/30 p-2 rounded hover:bg-neutral-800/50 transition-colors cursor-pointer border border-transparent hover:border-neutral-700">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded object-cover" data-alt="headshot of Marcus Thorne, camera operator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxeV4-OLJdP2FLQMlYDAPBNHhglanPfIouKUSxasa12NroUpcTU6eVsr622pYoW6fUp6K03WX54_vGU868pUCbRMaD5CtBM1fK5w7tl79iBldqMzgEQVRHHaT1gT8rrG0xaMzZL5Mv7natXv58upZ9BfYhSqQi8Wj5HlVpdZUpTu5nRn18FIqycIbXSG2RI_G0clmIhZ82qwFR1E4D4Ac6FN-hmyEEbTAk2y-d_2cnnK-F7xdX8fNwukYGQEkwf9UwSye8B67HZAw"/>
+<div>
+<p class="text-[11px] font-bold text-neutral-200 uppercase">Marcus Thorne</p>
+<p class="text-[9px] text-primary uppercase">Cam 2</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-neutral-600" data-icon="drag_indicator">drag_indicator</span>
+</div>
+</div>
+</div>
+<!-- AI Suggestion Card -->
+<div class="p-4 bg-primary-container/10 border-l-4 border-primary rounded-r-lg mt-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-[48px]" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+<p class="text-[10px] font-black text-primary uppercase tracking-widest">AI Optimizer Suggestion</p>
+</div>
+<p class="text-[11px] text-neutral-300 mb-4 leading-relaxed">
+                        Replacing Marcus Thorne with Leo Banks for this shift would resolve the resting period conflict on Oct 16.
+                    </p>
+<button class="w-full py-2 bg-primary text-on-primary-fixed text-[10px] font-bold uppercase rounded hover:opacity-90 transition-opacity">Apply Optimization</button>
+</div>
+</div>
+</div>
+</aside>
+</body></html>

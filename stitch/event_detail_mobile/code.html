@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Detail - MISSION CONTROL</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffd8e8",
+                        "secondary": "#a8c8ff",
+                        "on-tertiary": "#521e3a",
+                        "on-surface": "#e5e2e1",
+                        "surface-tint": "#d6baff",
+                        "inverse-surface": "#e5e2e1",
+                        "background": "#0D0D0D",
+                        "tertiary-container": "#975877",
+                        "tertiary-fixed-dim": "#fcb0d3",
+                        "secondary-container": "#004b93",
+                        "surface-container": "#201f1f",
+                        "surface-bright": "#3a3939",
+                        "on-primary-fixed-variant": "#54387e",
+                        "on-tertiary-container": "#ffe9f0",
+                        "on-secondary": "#003062",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error": "#690005",
+                        "primary-container": "#7b5ea7",
+                        "outline-variant": "#4a454f",
+                        "surface-container-high": "#242424",
+                        "surface": "#131313",
+                        "on-primary-container": "#f6ebff",
+                        "surface-container-highest": "#353534",
+                        "outline": "#958e9a",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#a8c8ff",
+                        "on-primary": "#3d2066",
+                        "surface-dim": "#131313",
+                        "primary-fixed": "#ecdcff",
+                        "primary-fixed-dim": "#d6baff",
+                        "surface-variant": "#353534",
+                        "on-surface-variant": "#ccc4d1",
+                        "inverse-on-surface": "#313030",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#6c3451",
+                        "inverse-primary": "#6d5098",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#d6e3ff",
+                        "on-tertiary-fixed": "#380825",
+                        "on-primary-fixed": "#270550",
+                        "on-secondary-fixed": "#001b3d",
+                        "tertiary": "#fcb0d3",
+                        "primary": "#d6baff",
+                        "on-secondary-container": "#96bdff",
+                        "on-background": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#00468a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0D0D0D;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(36, 36, 36, 0.7);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-[#0D0D0D] text-[#e5e2e1] font-['Inter'] font-bold tracking-tight text-sm uppercase docked full-width top-0 z-50 flex justify-between items-center w-full px-4 h-14">
+<div class="flex items-center gap-3">
+<button class="hover:bg-[#242424] p-1.5 rounded transition-colors duration-150 ease-in-out">
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+</button>
+<span class="text-lg font-black text-[#e5e2e1] tracking-tighter">MISSION CONTROL</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[#7B5EA7] hidden md:block">OPERATOR_01</span>
+<div class="w-8 h-8 rounded-full bg-[#242424] border border-[#2E2E2E]/15 overflow-hidden">
+<img alt="Crew Member Profile" data-alt="Close up portrait of a technical crew operator wearing a professional headset in a dimly lit control room atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBStFWf-bbyz1frQwpt4C--xUNyrkt0RzFhZ8xymBedml90WlYHExXVZkcqIt31LrzLV4ZdyPTfvCcsqfBu2K2czpArpH-BSGnfZK5AuCQH-_I_btEEfmRHEdUlUb5Znr5hbQo4aJNXD-YxHUKleSDALGGUj9PWHxFUIQmjlWqbsSV4f74w3s7s4FbveDfR6i9tn7rYCR-BFfI2mtdLykpEKf2iBMb8Yli82Bsidly7n1F8LCnV7PPApawzm_XWymKZqSzpuEtXtWI"/>
+</div>
+</div>
+</header>
+<main class="flex-grow pb-24 lg:pb-0 lg:pl-64 pt-4 px-4 max-w-7xl mx-auto w-full">
+<!-- NavigationDrawer (Large Screen Only) -->
+<aside class="hidden lg:flex fixed inset-y-0 left-0 w-64 z-[60] flex-col bg-[#1A1A1A] rounded-r-[6px] h-full border-r border-[#2E2E2E]/15 shadow-[40px_0_40px_rgba(0,0,0,0.5)]">
+<div class="p-6 flex flex-col gap-1">
+<span class="text-[#7B5EA7] font-bold text-xs tracking-widest uppercase">Operator Console</span>
+<h2 class="text-xl font-black text-[#e5e2e1] tracking-tighter uppercase">Mission Control</h2>
+</div>
+<nav class="flex-grow px-3 space-y-1">
+<div class="group flex items-center gap-3 px-3 py-2 text-[#e5e2e1]/70 hover:bg-[#242424] hover:text-[#e5e2e1] transition-all duration-200 rounded-[6px] cursor-pointer">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span class="font-['Inter'] font-medium text-xs tracking-wide uppercase">DASHBOARD</span>
+</div>
+<div class="group flex items-center gap-3 px-3 py-2 text-[#7B5EA7] bg-[#242424] border-l-2 border-[#7B5EA7] transition-all duration-200 rounded-[6px] cursor-pointer">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+<span class="font-['Inter'] font-medium text-xs tracking-wide uppercase">SCHEDULE</span>
+</div>
+<div class="group flex items-center gap-3 px-3 py-2 text-[#e5e2e1]/70 hover:bg-[#242424] hover:text-[#e5e2e1] transition-all duration-200 rounded-[6px] cursor-pointer">
+<span class="material-symbols-outlined text-lg">precision_manufacturing</span>
+<span class="font-['Inter'] font-medium text-xs tracking-wide uppercase">EQUIPMENT</span>
+</div>
+<div class="group flex items-center gap-3 px-3 py-2 text-[#e5e2e1]/70 hover:bg-[#242424] hover:text-[#e5e2e1] transition-all duration-200 rounded-[6px] cursor-pointer">
+<span class="material-symbols-outlined text-lg">forum</span>
+<span class="font-['Inter'] font-medium text-xs tracking-wide uppercase">COMMS</span>
+</div>
+<div class="group flex items-center gap-3 px-3 py-2 text-[#e5e2e1]/70 hover:bg-[#242424] hover:text-[#e5e2e1] transition-all duration-200 rounded-[6px] cursor-pointer">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span class="font-['Inter'] font-medium text-xs tracking-wide uppercase">SETTINGS</span>
+</div>
+</nav>
+<div class="mt-auto p-4 bg-[#0D0D0D]/50 border-t border-[#2E2E2E]/15">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[6px] bg-[#242424] border border-[#2E2E2E]/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#7B5EA7]">videocam</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-[#7B5EA7]">ACTIVE_SESSION</p>
+<p class="text-xs font-black text-[#e5e2e1]">OPERATOR_01</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="mt-6">
+<!-- Event Hero -->
+<div class="relative overflow-hidden rounded-[6px] bg-[#1A1A1A] border-l-2 border-[#7B5EA7] mb-8">
+<div class="absolute inset-0 opacity-20">
+<img class="w-full h-full object-cover grayscale" data-alt="Cinematic wide shot of a high-tech television broadcast studio with multiple screens and professional lighting rigs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4UsO_-awDvMOyIie2M3j1sgPj0O8Qj2pq2mL0hOUw8507lc7XNpa58FYtXNQyQjRhwcO8BUXK3aaKgwTJfya89_vQpqFp5uxDa5pel3MEGdzMs-Yh3gtYgoFGH4lq05stxzLkilxos5-c7Oy__P6mKP_dkGBS_MTTn4yE0BNxBJ96K5KAwzIfQseuQEeckOQlWQkQHhswGgwJ5EsHWHUqzPDVoj259ISKpGKUmlTA3J7XMXQaQm22l8BiArm5HfgerJ8Cm_3b6F0"/>
+</div>
+<div class="relative z-10 p-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-[#7B5EA7] font-bold text-xs tracking-widest uppercase">
+<span class="material-symbols-outlined text-xs">videocam</span>
+<span>Live Production</span>
+</div>
+<h1 class="text-4xl md:text-6xl font-black text-[#e5e2e1] tracking-tighter uppercase leading-none">
+                            SUMMER SERIES<br/>FINALE 2024
+                        </h1>
+</div>
+<div class="flex flex-col items-start md:items-end gap-1">
+<span class="text-[10px] font-bold text-[#7B5EA7] uppercase tracking-widest">Your Role</span>
+<div class="bg-[#7B5EA7]/20 border-l-2 border-[#7B5EA7] px-4 py-2 rounded-[6px]">
+<span class="text-lg font-black text-on-primary-container uppercase tracking-tight tabular-nums">Lead Camera</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Details -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+<!-- Location & Time -->
+<div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-[#1A1A1A] p-6 rounded-[6px] flex flex-col justify-between h-32">
+<span class="text-[10px] font-bold text-[#e5e2e1]/40 uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> Date &amp; Time
+                        </span>
+<div>
+<p class="text-xl font-bold text-[#e5e2e1]">OCT 24, 2024</p>
+<p class="text-sm font-medium text-[#7B5EA7] tabular-nums">18:00 — 23:30 (PST)</p>
+</div>
+</div>
+<div class="bg-[#1A1A1A] p-6 rounded-[6px] flex flex-col justify-between h-32">
+<span class="text-[10px] font-bold text-[#e5e2e1]/40 uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Location
+                        </span>
+<div>
+<p class="text-xl font-bold text-[#e5e2e1]">STUDIO B</p>
+<p class="text-sm font-medium text-[#5B8DD9] uppercase">Central Hub Facility</p>
+</div>
+</div>
+</div>
+<!-- Call to Action / Conflict Ticker -->
+<div class="bg-[#242424] border-l-2 border-error p-6 rounded-[6px] flex flex-col justify-between">
+<div class="flex items-center gap-2 text-error font-bold text-[10px] uppercase tracking-widest">
+<span class="material-symbols-outlined text-xs">warning</span>
+                        Critical Path
+                    </div>
+<div>
+<p class="text-sm text-[#e5e2e1] leading-tight mb-4">Equipment check required 2 hours prior to call time.</p>
+<button class="w-full bg-[#7B5EA7] text-on-primary-container py-3 rounded-[6px] font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-opacity">
+                            Acknowledge Mission
+                        </button>
+</div>
+</div>
+</div>
+<!-- Detailed Roster & Required Roles -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left: Required Roles List -->
+<div class="lg:col-span-2">
+<h3 class="text-xs font-black text-[#e5e2e1]/40 uppercase tracking-[0.2em] mb-4">Required Personnel</h3>
+<div class="space-y-2">
+<!-- Role Item -->
+<div class="flex items-center justify-between p-4 bg-[#1A1A1A] rounded-[6px] border-l-2 border-[#7B5EA7]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#7B5EA7]">videocam</span>
+<div>
+<p class="text-sm font-bold text-[#e5e2e1]">Lead Camera</p>
+<p class="text-[10px] text-[#e5e2e1]/40">Primary Broadcast Feed</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-bold px-2 py-1 bg-[#7B5EA7]/20 text-[#7B5EA7] rounded-[4px] tabular-nums">1/1</span>
+<div class="w-6 h-6 rounded-full bg-[#2E2E2E] border border-[#7B5EA7]/50 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small avatar icon of a technician" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgR18DeOXnRzvSdMHBDOvzNmGMYBebK5tBwVjIVyKVOpXcJ31G5RtsCTjLarrrNznCDfe6ETe1_J-2ij95PPhgVDvwcV7ADmrybZWXJYIFpfxQFr1JieU6vmo1OrjBlThpYwQfnYHJGYmeAqU3IKZjxI39FedLP0B1PTTvRoyAlbKHyGZ68w414sXDca3cMCVe8ZsD3y8NoKB6xXq6ndFRBbIJuyh836rWQPMtjM_qYmlmyKVv3EP3PDtAJ2YA28TpuM6pkqsiUIg"/>
+</div>
+</div>
+</div>
+<!-- Role Item -->
+<div class="flex items-center justify-between p-4 bg-[#1A1A1A] rounded-[6px] border-l-2 border-[#5B8DD9]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#5B8DD9]">audio_file</span>
+<div>
+<p class="text-sm font-bold text-[#e5e2e1]">Audio Tech</p>
+<p class="text-[10px] text-[#e5e2e1]/40">FOH Mix &amp; Monitoring</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-bold px-2 py-1 bg-secondary-container/20 text-on-secondary-container rounded-[4px] tabular-nums">2/2</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-[#2E2E2E] border border-secondary-container/50 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small avatar of audio crew member" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9hCSU98cuLfj1RN3I2t_fpIA9vpXv2j8Z-AG1Z9mZ4PnFKzb0Upj0TUwlrEtyXVqwMJyKSIOA3UjxSNYt0tPw6IM8zACaccq0Qq2rNoClIB72CplEbfENnv5sN8Na8gRBLXf_n2yy3aiSJ7pSSIVmxxxlx6OR7rGeNB-P_0Z4OoOufuT-GTGXQpguspG3_nn5o4k2Fkt8hm6UCu-yvSXAkMIzibrCKVVPlhYurbP6b3gGmIkc226Krw4noZhk9sR38EL9XJpCvno"/>
+</div>
+<div class="w-6 h-6 rounded-full bg-[#2E2E2E] border border-secondary-container/50 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small avatar of audio crew member" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYzZYCPIoNZyMu18jjexQjLFcb9mPbedSIhZ6-9lNjkiWsMESk84-tYFw0DfhCjgj4m6M4UjiBQKhWL5jnMnMh5dwL8Ypgc6N4yjZEIOj05uTC_Aezpptu0o6qsvG-4eqc1DzDaLOrQENs6VrSJOMT5Ad1_6i9BPgkObsjfduEjIgkjTI2YLAFaJ9RZSjkbmvQUZTkJxMmdFgmpKGAwtQOCt5QyKobcVjv1F1pUT3yOUnIM86PxXiTCTgPeujodSj7Mv-4S16lN08"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Role Item (Open) -->
+<div class="flex items-center justify-between p-4 bg-[#1A1A1A] rounded-[6px] border-l-2 border-[#D4A843]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#D4A843]">lightbulb</span>
+<div>
+<p class="text-sm font-bold text-[#e5e2e1]">Lighting Op</p>
+<p class="text-[10px] text-[#e5e2e1]/40">Dynamic Scene Control</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-bold px-2 py-1 bg-[#D4A843]/20 text-[#D4A843] rounded-[4px] tabular-nums">2/4</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-[#2E2E2E] border border-[#D4A843]/50 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small avatar of lighting technician" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxzziQAZtiNh4mBT2CHaTWXyMkq2PHQENGk9jN_O3dew498qQ1CtwVPSBDol_IUPXRc1tXsVF2AW2eeQ_pxvcPoHASdGjZ_UF2B8Txi1ou9yVBX-MJ-W8ZCELAQJkPHg1oUSVvZ2ttsewPDE-4UmYM5ZF4615wEqr75UxkwwO1MOS2Bu9Dlxxx15Fo1qPoLQJqTRBt1RcspOG1HTJQo3Y_pKXRd3heCYSuZ0bPJC4JKdPz_HG6EVI5DAlyRJIpbQIapDAUCH_Srp0"/>
+</div>
+<div class="w-6 h-6 rounded-full bg-[#2E2E2E] border border-[#D4A843]/50 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small avatar of lighting technician" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYOJ5XQk7PoGQ3PrfDVEMWwGZ5pOQoY2zxCY22Uuh0cJsd8N1iPU0e9KVU-PSelkW2Ah0r9h97G3eX04CaLPeo-A1zKTM9dCGnokpmHP0jIPx_CW1xrpxLviSqQHsKP2MhnM2A_Hr-ZED2jJMMAQk-e6jJbtKuB2Hn6uW0jMJ9W6lGF3YL3TFBYsY3Ojvaa1q-w-TMASVE2Tj4FBMcmZVUthY_G3NRm9YQe9MZ2_O520fl1d3z1CdslQklxSSDbL_mvSBQRDeLESo"/>
+</div>
+<div class="w-6 h-6 rounded-full bg-[#0D0D0D] border border-dashed border-[#D4A843]/50 flex items-center justify-center">
+<span class="text-[8px] font-bold text-[#D4A843]">+2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Map/Tactical Visual -->
+<div class="space-y-6">
+<h3 class="text-xs font-black text-[#e5e2e1]/40 uppercase tracking-[0.2em]">Site Map</h3>
+<div class="aspect-square bg-[#1A1A1A] rounded-[6px] relative overflow-hidden border border-[#2E2E2E]/15">
+<img class="w-full h-full object-cover grayscale brightness-50 contrast-125" data-alt="Abstract top-down schematic layout of a soundstage or warehouse space with technical annotations" data-location="Studio B" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4UOMBJ7u8o9aZvy1zrXn-uNaOq6b2MU9ulHippmlimH9KT9gBw0jf_6Sp6ks2JNhC0I_3rTr51I-YTcwDRDbvIHTvnaZxMwRhkZMmcKT8H0SP3f0lLKLOtE4awZ-nzWE8AqwrfUO3xOoBTi3Cyh39GzNpzFm80-tE5i9riLEedkxyYpxLNj59BvsoN_3aqiwrDFpPM3wa8pxSDa3jI_FV0chuhSnGIZhmzuNaPph-alygH5lQ0Erk4QWbT9y9pIOghLBGiTKEek0"/>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="w-4 h-4 bg-[#E05252] rounded-full animate-pulse shadow-[0_0_15px_#E05252]"></div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 bg-[#0D0D0D]/80 backdrop-blur-md p-3 border border-[#2E2E2E]/30 rounded-[4px]">
+<p class="text-[10px] font-black text-[#e5e2e1] uppercase tracking-tighter">Access Point: North Gate</p>
+<p class="text-[8px] text-[#7B5EA7] font-bold uppercase">Badge Level 4 Required</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-[#0D0D0D] border-t border-[#2E2E2E]/15">
+<div class="flex flex-col items-center justify-center text-[#e5e2e1]/60 py-1 px-3 hover:bg-[#1A1A1A] transition-all active:opacity-80 scale-95">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-['Inter'] font-semibold text-[10px] tabular-nums uppercase">SCHEDULE</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#7B5EA7]/20 text-[#7B5EA7] rounded-[6px] py-1 px-3 border-l-2 border-[#7B5EA7] active:opacity-80 scale-95">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-['Inter'] font-semibold text-[10px] tabular-nums uppercase">EVENTS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#e5e2e1]/60 py-1 px-3 hover:bg-[#1A1A1A] transition-all active:opacity-80 scale-95">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-['Inter'] font-semibold text-[10px] tabular-nums uppercase">ALERTS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#e5e2e1]/60 py-1 px-3 hover:bg-[#1A1A1A] transition-all active:opacity-80 scale-95">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-['Inter'] font-semibold text-[10px] tabular-nums uppercase">CREW</span>
+</div>
+</nav>
+<!-- Conflict HUD Ticker -->
+<div class="fixed top-14 left-0 lg:left-64 right-0 z-40 bg-[#242424]/90 backdrop-blur-md border-t border-error-container/30 border-b border-error-container/30 py-1.5 px-4 overflow-hidden">
+<div class="flex items-center gap-6 whitespace-nowrap">
+<span class="flex items-center gap-1.5 text-[10px] font-black text-error uppercase tracking-tighter shrink-0">
+<span class="material-symbols-outlined text-xs">error</span>
+                Live Alert:
+            </span>
+<p class="text-[10px] font-medium text-on-surface uppercase tracking-wide">
+                Crewing Conflict: Lighting Op vacancy for Studio B Session 2410-C • Camera 4 calibration required • Network latency spike detected in Sector 7
+            </p>
+</div>
+</div>
+</body></html>
